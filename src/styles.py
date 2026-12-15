@@ -307,49 +307,79 @@ def inject_styles(screenshot_mode: bool, phone_height_mode: str) -> None:
         text-decoration: none !important;
     }}
 
-    /* 底部 5 分頁導覽列 (Sticky Bottom Dock) */
-    div[data-testid="stElementContainer"]:has(.ee-bottom-dock-marker) + div[data-testid="stHorizontalBlock"] {{
+    /* 底部 5 分頁導覽列 (Sticky Bottom Dock via st.container(key="ee_bottom_dock")) */
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock {{
         position: sticky !important;
         bottom: 0 !important;
         z-index: 45 !important;
-        background: rgba(250, 247, 242, 0.96) !important;
+        width: calc(100% + 26px) !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+        background: rgba(250, 247, 242, 0.97) !important;
         backdrop-filter: blur(12px) !important;
         border-top: 1px solid rgba(53, 94, 96, 0.14) !important;
         margin: 12px -13px -12px -13px !important;
-        padding: 7px 6px 16px 6px !important;
+        padding: 8px 12px 10px 12px !important;
         border-radius: 0 0 36px 36px !important;
-        gap: 2px !important;
-        box-shadow: 0 -6px 20px rgba(53, 94, 96, 0.07) !important;
+        box-shadow: 0 -6px 20px rgba(53, 94, 96, 0.08) !important;
     }}
-    div[data-testid="stElementContainer"]:has(.ee-bottom-dock-marker) + div[data-testid="stHorizontalBlock"] .stButton > button {{
-        font-size: 9.8px !important;
-        line-height: 1.25 !important;
-        padding: 5px 1px !important;
-        border-radius: 12px !important;
-        min-height: 44px !important;
-        white-space: pre-line !important;
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock [data-testid="stHorizontalBlock"] {{
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        width: 100% !important;
+    }}
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock [data-testid="stColumn"] {{
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }}
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock .stButton > button,
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock button[data-testid^="stBaseButton"] {{
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 5px 2px !important;
+        border-radius: 13px !important;
+        min-height: 46px !important;
         border: 1px solid transparent !important;
         background: transparent !important;
         box-shadow: none !important;
         color: #6E7B7D !important;
     }}
-    div[data-testid="stElementContainer"]:has(.ee-bottom-dock-marker) + div[data-testid="stHorizontalBlock"] .stButton > button[kind="primary"] {{
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock .stButton > button:hover,
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock button[data-testid^="stBaseButton"]:hover {{
+        background: #F3EFE6 !important;
+        border-color: rgba(198, 158, 75, 0.35) !important;
+        color: #355E60 !important;
+        transform: none !important;
+    }}
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock .stButton > button[kind="primary"],
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock button[data-testid="stBaseButton-primary"] {{
         background: #E6EFEF !important;
         color: #355E60 !important;
-        border: 1px solid rgba(198, 158, 75, 0.55) !important;
+        border: 1px solid rgba(198, 158, 75, 0.7) !important;
         box-shadow: 0 3px 10px rgba(53, 94, 96, 0.12) !important;
+    }}
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock .stButton > button div,
+    [data-testid="stMainBlockContainer"] .st-key-ee_bottom_dock .stButton > button p {{
+        font-size: 10.5px !important;
+        font-weight: 600 !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: center !important;
     }}
 
     /* iPhone Home Indicator */
     .ee-home-indicator {{
-        position: sticky;
-        bottom: 4px;
-        z-index: 46;
         width: 118px;
         height: 4px;
         border-radius: 999px;
         background: rgba(28, 35, 37, 0.25);
-        margin: -10px auto 2px auto;
+        margin: 6px auto 0 auto;
         pointer-events: none;
     }}
 

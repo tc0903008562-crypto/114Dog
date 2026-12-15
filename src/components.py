@@ -59,27 +59,27 @@ def render_brand_subbar(points: int) -> None:
 
 def render_bottom_tab_bar() -> None:
     """渲染底部 5 個可切換分頁導覽列。"""
-    st.markdown('<div class="ee-bottom-dock-marker"></div>', unsafe_allow_html=True)
     tabs = [
-        ("map", "🗺️\n探索地圖"),
-        ("quests", "✨\n每日任務"),
-        ("puzzle", "🧩\n專屬拼圖"),
-        ("passport", "🌍\n歐洲護照"),
-        ("account", "👤\n我的帳號"),
+        ("map", "🗺️  \n探索"),
+        ("quests", "✨  \n任務"),
+        ("puzzle", "🧩  \n拼圖"),
+        ("passport", "🌍  \n護照"),
+        ("account", "👤  \n帳號"),
     ]
-    cols = st.columns(5)
-    for col, (tab_key, label) in zip(cols, tabs):
-        with col:
-            is_active = st.session_state.active_tab == tab_key
-            if st.button(
-                label,
-                key=f"nav_tab_{tab_key}",
-                type="primary" if is_active else "secondary",
-                width="stretch",
-            ):
-                st.session_state.active_tab = tab_key
-                st.rerun()
-    st.html('<div class="ee-home-indicator"></div>')
+    with st.container(key="ee_bottom_dock"):
+        cols = st.columns(5)
+        for col, (tab_key, label) in zip(cols, tabs):
+            with col:
+                is_active = st.session_state.active_tab == tab_key
+                if st.button(
+                    label,
+                    key=f"nav_tab_{tab_key}",
+                    type="primary" if is_active else "secondary",
+                    width="stretch",
+                ):
+                    st.session_state.active_tab = tab_key
+                    st.rerun()
+        st.html('<div class="ee-home-indicator"></div>')
 
 
 def render_media_picker(prefix: str, context_label: str) -> tuple[bytes | None, str | None, str | None]:

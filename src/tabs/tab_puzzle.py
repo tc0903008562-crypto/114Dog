@@ -6,7 +6,6 @@ import base64
 import glob
 import io
 import os
-import urllib.parse
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import streamlit as st
@@ -383,7 +382,7 @@ def _render_web_share_button(story_png: bytes) -> None:
 
 
 def _render_share_card_modal(total_puzzles: int, unlocked_pieces: int) -> None:
-    """9:16 IG 限動海報即時生成、下載、系統分享與 IG / LINE 跳轉彈窗。"""
+    """9:16 IG 限動海報即時生成、系統分享與下載發限動彈窗。"""
     story_png = _generate_ig_story_png(
         total_puzzles=total_puzzles,
         unlocked_pieces=unlocked_pieces,
@@ -394,43 +393,24 @@ def _render_share_card_modal(total_puzzles: int, unlocked_pieces: int) -> None:
         media_kind=st.session_state.get("trevi_media_kind"),
     )
 
-    st.html(
-        clean_html(
-            """
-            <div class="ee-card-soft" style="padding:10px 12px;margin-top:6px;">
-              <div style="font-size:12.5px;font-weight:700;color:#355E60;">✨ 已為您排版好 9:16 IG 限動海報</div>
-              <div style="font-size:10.5px;color:#475456;line-height:1.45;margin-top:3px;">
-                因網頁瀏覽器限制無法強制寫入 IG 草稿，請<b>一鍵下載海報圖</b>或點<b>呼叫手機分享選單</b>直接選 Instagram 發限動！
-              </div>
-            </div>
-            """
-        )
-    )
-
     st.image(story_png, caption="9:16 滿版 IG 限動專屬成就海報", width="stretch")
-
-    st.download_button(
-        "📥 一鍵下載 9:16 IG 限動海報（PNG）",
-        data=story_png,
-        file_name="ever_express_rome_story.png",
-        mime="image/png",
-        type="primary",
-        width="stretch",
-        key="btn_download_story_png",
-    )
 
     _render_web_share_button(story_png)
 
-    share_text = urllib.parse.quote(
-        f"我在永信旅行社羅馬行程已完成 {unlocked_pieces}/9 塊拼圖，跨旅程累計第 {total_puzzles} 張！歐洲走一回，回憶永相隨 ✈️"
-    )
     sc1, sc2 = st.columns(2)
     with sc1:
-        st.link_button("📸 開啟 Instagram", "https://www.instagram.com/", width="stretch")
+        st.download_button(
+            "📥 下載海報 PNG",
+            data=story_png,
+            file_name="ever_express_rome_story.png",
+            mime="image/png",
+            width="stretch",
+            key="btn_download_story_png",
+        )
     with sc2:
-        st.link_button("💬 傳送到 LINE", f"https://line.me/R/share?text={share_text}", width="stretch")
+        st.link_button("📸 前往 IG 發限動", "https://www.instagram.com/", width="stretch")
 
-    if st.button("關閉成就卡預覽", key="close_share_card", width="stretch"):
+    if st.button("✕ 關閉預覽", key="close_share_card", width="stretch"):
         st.session_state.show_share_card_modal = False
         st.rerun()
 
@@ -445,25 +425,24 @@ def render_tab_puzzle() -> None:
 
     if st.session_state.show_physical_puzzle_modal:
         _render_physical_puzzle_modal(total_puzzles, unlocked_pieces)
-
-    if st.session_state.show_share_card_modal:
+    elif st.session_state.show_share_card_modal:
         _render_share_card_modal(total_puzzles, unlocked_pieces)
+    else:
+        if st.button(
+            "🎁 一鍵生成我的專屬實體拼圖（免費寄送到府）",
+            key="btn_generate_physical",
+            type="primary",
+            width="stretch",
+        ):
+            st.session_state.show_physical_puzzle_modal = True
+            st.session_state.show_share_card_modal = False
+            st.rerun()
 
-    if st.button(
-        "🎁 一鍵生成我的專屬實體拼圖（旅程結束免費寄送到府）",
-        key="btn_generate_physical",
-        type="primary",
-        width="stretch",
-    ):
-        st.session_state.show_physical_puzzle_modal = True
-        st.session_state.show_share_card_modal = False
-        st.rerun()
-
-    if st.button(
-        "📲 分享我的羅馬成就卡到 IG / LINE",
-        key="btn_share_ig_line",
-        width="stretch",
-    ):
-        st.session_state.show_share_card_modal = True
-        st.session_state.show_physical_puzzle_modal = False
-        st.rerun()
+        if st.button(
+            "📲 分享我的羅馬成就卡到 IG / LINE",
+            key="btn_share_ig_line",
+            width="stretch",
+        ):
+            st.session_state.show_share_card_modal = True
+            st.session_state.show_physical_puzzle_modal = False
+            st.rerun()
