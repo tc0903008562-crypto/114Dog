@@ -38,6 +38,17 @@ def init_session_state() -> None:
         "diy_toast_message": "",
         "redeemed_channel": None,  # None | "travel_credit" | "line_points"
         "points_spent": 0,
+        # 帳號與設定分頁狀態
+        "is_logged_in": True,
+        "login_provider": "LINE 官方帳號快速登入",
+        "user_name": "林雅婷",
+        "user_tier": "尊榮金卡旅人",
+        "user_email": "yating.lin@example.com",
+        "user_phone": "0912-345-678",
+        "shipping_address": "台北市中山區松江路 123 號 8 樓",
+        "notify_quests": True,
+        "notify_coupons": True,
+        "auto_sync_album": True,
     }
     for key, value in defaults.items():
         if key not in st.session_state:
@@ -86,6 +97,7 @@ def reset_demo_state() -> None:
     st.session_state.diy_toast_message = ""
     st.session_state.redeemed_channel = None
     st.session_state.points_spent = 0
+    st.session_state.is_logged_in = True
 
 
 def get_unlocked_landmark_ids() -> set[str]:

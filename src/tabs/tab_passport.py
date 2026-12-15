@@ -456,3 +456,9 @@ def render_tab_passport() -> None:
 
     if st.session_state.redeemed_channel:
         st.success(st.session_state.redeemed_channel)
+
+    st.link_button(
+        "🌐 前往永信旅行社官網看旅遊資訊（ystravel.com.tw）",
+        "https://www.ystravel.com.tw/",
+        width="stretch",
+    )

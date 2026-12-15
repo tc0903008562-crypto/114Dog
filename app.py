@@ -18,6 +18,7 @@ from src.state import (
     set_unlock_mode,
 )
 from src.styles import inject_styles
+from src.tabs.tab_account import render_tab_account
 from src.tabs.tab_map import render_tab_map
 from src.tabs.tab_passport import render_tab_passport
 from src.tabs.tab_puzzle import render_tab_puzzle
@@ -127,6 +128,8 @@ def main() -> None:
         render_tab_puzzle()
     elif active == "passport":
         render_tab_passport()
+    elif active == "account":
+        render_tab_account()
 
     render_bottom_tab_bar()
 

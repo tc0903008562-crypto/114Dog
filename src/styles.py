@@ -272,24 +272,42 @@ def inject_styles(screenshot_mode: bool, phone_height_mode: str) -> None:
         transition: all 0.18s ease !important;
         min-height: 36px !important;
     }}
-    [data-testid="stMainBlockContainer"] .stButton > button:hover {{
+    [data-testid="stMainBlockContainer"] .stButton > button:hover,
+    [data-testid="stMainBlockContainer"] [data-testid="stDownloadButton"] > button:hover,
+    [data-testid="stMainBlockContainer"] [data-testid="stLinkButton"] > a:hover {{
         border-color: #C69E4B !important;
         background: #FBF6EA !important;
         color: #2A4B4D !important;
         transform: translateY(-1px);
     }}
-    [data-testid="stMainBlockContainer"] .stButton > button[kind="primary"] {{
+    [data-testid="stMainBlockContainer"] .stButton > button[kind="primary"],
+    [data-testid="stMainBlockContainer"] [data-testid="stDownloadButton"] > button[kind="primary"],
+    [data-testid="stMainBlockContainer"] [data-testid="stLinkButton"] > a[kind="primary"] {{
         background: linear-gradient(135deg, #355E60 0%, #4C7C7E 100%) !important;
         color: #FAF7F2 !important;
         border: 1px solid #C69E4B !important;
         box-shadow: 0 6px 14px rgba(53, 94, 96, 0.24) !important;
     }}
-    [data-testid="stMainBlockContainer"] .stButton > button[kind="primary"]:hover {{
+    [data-testid="stMainBlockContainer"] .stButton > button[kind="primary"]:hover,
+    [data-testid="stMainBlockContainer"] [data-testid="stDownloadButton"] > button[kind="primary"]:hover,
+    [data-testid="stMainBlockContainer"] [data-testid="stLinkButton"] > a[kind="primary"]:hover {{
         background: linear-gradient(135deg, #2B4E50 0%, #3E6C6E 100%) !important;
         color: #FFFFFF !important;
     }}
+    [data-testid="stMainBlockContainer"] [data-testid="stDownloadButton"] > button,
+    [data-testid="stMainBlockContainer"] [data-testid="stLinkButton"] > a {{
+        border-radius: 14px !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        min-height: 38px !important;
+        border: 1px solid rgba(53, 94, 96, 0.22) !important;
+        background: #FFFDF9 !important;
+        color: #355E60 !important;
+        box-shadow: 0 2px 6px rgba(53, 94, 96, 0.06) !important;
+        text-decoration: none !important;
+    }}
 
-    /* 底部 4 分頁導覽列 (Sticky Bottom Dock) */
+    /* 底部 5 分頁導覽列 (Sticky Bottom Dock) */
     div[data-testid="stElementContainer"]:has(.ee-bottom-dock-marker) + div[data-testid="stHorizontalBlock"] {{
         position: sticky !important;
         bottom: 0 !important;
@@ -298,17 +316,17 @@ def inject_styles(screenshot_mode: bool, phone_height_mode: str) -> None:
         backdrop-filter: blur(12px) !important;
         border-top: 1px solid rgba(53, 94, 96, 0.14) !important;
         margin: 12px -13px -12px -13px !important;
-        padding: 8px 10px 18px 10px !important;
+        padding: 7px 6px 16px 6px !important;
         border-radius: 0 0 36px 36px !important;
-        gap: 4px !important;
+        gap: 2px !important;
         box-shadow: 0 -6px 20px rgba(53, 94, 96, 0.07) !important;
     }}
     div[data-testid="stElementContainer"]:has(.ee-bottom-dock-marker) + div[data-testid="stHorizontalBlock"] .stButton > button {{
-        font-size: 11px !important;
+        font-size: 9.8px !important;
         line-height: 1.25 !important;
-        padding: 6px 2px !important;
-        border-radius: 14px !important;
-        min-height: 46px !important;
+        padding: 5px 1px !important;
+        border-radius: 12px !important;
+        min-height: 44px !important;
         white-space: pre-line !important;
         border: 1px solid transparent !important;
         background: transparent !important;
